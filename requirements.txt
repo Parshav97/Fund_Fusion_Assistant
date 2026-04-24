@@ -1,0 +1,13 @@
+ipykernel
+langchain
+langchain-community
+nbformat
+langchain-text-splitters
+langchain-experimental
+langchain-openai
+langchain-embeddings
+pymupdf
+langchain-pinecone
+import_ipynb
+nbimporter
+pandas
