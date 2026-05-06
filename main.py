@@ -11,8 +11,6 @@ logging.basicConfig(
 
 logger = logging.getLogger("app")
 
-# IN MEMORY SAVER IT IS IMPORTANT TO CONFIGURE
-# config={"configurable": {"thread_id": "user_123"}}
 app = FastAPI()
 
 app.include_router(files, prefix="/files")

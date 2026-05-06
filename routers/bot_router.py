@@ -46,8 +46,6 @@ async def create_conversation(conversation: Conversation):
     for event in graph.stream(initial_state, config, stream_mode="updates"):
         events.append(event)
 
-    print(events)
-
     state = graph.get_state(config)
     all_fund_names = state.values.get("all_fund_names", [])
     conversation_dict = conversation.model_dump()
@@ -108,7 +106,6 @@ def resume_conversation(details: ConversationDetails):
 
     response = {}
     for each in list_message_dict:
-        print(each)
         key_type = each.get("data").get("name")
         if key_type in ("fund_info", "compare_fund", "gen_commentary"):
             response[key_type] = json.loads(each["data"]["content"])
@@ -132,7 +129,7 @@ def chat_reply(chat: ChatDetails):
     # last human message from chat
     # wrap in into human Message wrapper
     human_msg = HumanMessage(content=chat.message, name="user")
-    chat_messages += message_to_dict(human_msg)
+    chat_messages += [message_to_dict(human_msg)]
 
     # graph.invoke with existing conversation will go to chatbot
     state = graph.get_state(config)
@@ -155,7 +152,6 @@ def chat_reply(chat: ChatDetails):
     
     for event in graph.stream(stream_input, config, stream_mode="updates"):
         events.append(event)
-    print(events)
 
     response = {}
     # convert ai response received to dict and store in mongodb
